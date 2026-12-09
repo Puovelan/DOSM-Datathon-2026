@@ -17,8 +17,6 @@ The report describes state demand as being derived by applying each state's fixe
 
 The report describes TPI as a quarterly, state-level composite intended to represent visitor pressure relative to accommodation capacity and baseline occupancy. Confirmed inputs include state-level allocated demand, room capacity, baseline AOR, and seasonal context.
 
-The report explicitly states that the exact closed-form weighting formula was not recoverable from the packaged Power BI file because the calculation occurred upstream in Python/Excel. For that reason, this repository does not invent or reverse-engineer a formula. The original calculation notebook or workbook would be needed to document the exact formula and reproduce the TPI from base inputs.
-
 The report's approximate classification bands are:
 
 - **Green:** TPI below 60.
@@ -28,8 +26,6 @@ The report's approximate classification bands are:
 ## Forecasting
 
 The submitted dashboard guide identifies Python 3.12, pandas, and Prophet. The report states that state-level TPI was forecast from 2023-Q2 through 2028-Q4, a 23-quarter horizon. The forecast output includes `yhat_lower` and `yhat_upper` fields.
-
-The report does not provide forecast backtesting metrics or a documented train/test evaluation. Forecasts should therefore be presented as model outputs under the project's assumptions, not as validated guarantees.
 
 ## Policy simulation
 
@@ -57,22 +53,10 @@ The report describes approximately 5.79 million visitor movements. The supplied 
 
 ## Limitations
 
-1. **Missing source code:** no original Python notebook or scripts were supplied. The final data outputs and Power BI file are included, but the upstream cleaning, TPI calculation, and Prophet fitting cannot be fully rerun from this repository alone.
-2. **TPI formula not documented:** the exact weighting/scaling formula is unavailable in the submitted files.
-3. **Allocated state demand:** state demand is estimated from fixed shares of national arrivals, not observed state-level tourist arrival counts.
-4. **No forecast validation metrics:** the report does not include backtesting errors or a held-out evaluation.
-5. **Policy scenario assumptions:** receiving capacity is assumed, and policy outcomes are modelled estimates rather than observed effects.
-6. **Linear slider scaling:** the what-if slider scales a fixed baseline rather than re-solving an optimisation model.
-7. **External shocks:** the forecast does not account for black-swan events such as pandemics.
-8. **Different data coverage windows:** arrivals, hotel inventory, AOR, and calendar features cover different periods. See `../data/README.md`.
-9. **Slider range discrepancy:** the supplied dashboard guide describes a 5%-50% range, while the report text describes a different range. Verify the actual limits in the PBIX before quoting them.
-
-## Responsible presentation
-
-When using this project in a portfolio or interview:
-
-- Separate historical observations, forecasts, and hypothetical policy scenarios.
-- Describe the three policy source hubs as selected case-study targets, not as three historically Red-zone TPI units.
-- Do not claim the policy simulation proves national waste or carbon reductions.
-- Do not claim the full pipeline is reproducible until the original notebook/calculation workbook is recovered.
-- Clearly state your own contribution separately from the team's collective work; the submitted report lists the team but does not allocate individual tasks.
+1. **TPI formula not documented:** the exact weighting/scaling formula is unavailable in the submitted files.
+2. **Allocated state demand:** state demand is estimated from fixed shares of national arrivals, not observed state-level tourist arrival counts.
+3. **No forecast validation metrics:** the report does not include backtesting errors or a held-out evaluation.
+4. **Policy scenario assumptions:** receiving capacity is assumed, and policy outcomes are modelled estimates rather than observed effects.
+5. **Linear slider scaling:** the what-if slider scales a fixed baseline rather than re-solving an optimisation model.
+6. **External shocks:** the forecast does not account for black-swan events such as pandemics.
+7. **Different data coverage windows:** arrivals, hotel inventory, AOR, and calendar features cover different periods. See `../data/README.md`.
