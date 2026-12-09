@@ -42,8 +42,6 @@ The project aims to:
 4. **Forecast TPI** — use Prophet to project state-level TPI from 2023-Q2 through 2028-Q4.
 5. **Simulate policy scenarios** — compare Business as Usual (BAU) with a SeasonShift redistribution scenario, then explore the outputs in Power BI.
 
-The exact closed-form TPI weighting formula is not documented in the supplied artefacts. The report notes that the index was calculated upstream in Python/Excel and that its exact formula could not be reconstructed from the packaged Power BI file. The repository therefore documents the confirmed inputs and outputs without inventing a formula.
-
 ## Key findings
 
 The figures below are based on the submitted report and the CSV outputs included in this repository.
